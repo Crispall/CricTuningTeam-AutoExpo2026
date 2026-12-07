@@ -6,7 +6,7 @@
 <title>A.S.D. Cric Tuning Team — Expo 2026</title>
 <meta name="description" content="A.S.D. Cric Tuning Team: calendario eventi, foto, sponsor e contatti per l'Expo 2026.">
 <meta name="theme-color" content="#0b0c0e">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/logo.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -18,10 +18,10 @@
 
 <header class="site-header" id="top">
   <a class="brand" href="#top" aria-label="A.S.D. Cric Tuning Team, torna all'inizio">
-    <img src="assets/logo.svg" alt="" width="40" height="40">
+    <img src="assets/logo.png" alt="" width="40" height="40">
     <span class="brand-text">
       <strong>Cric Tuning Team</strong>
-      <em>A.S.D. · Expo 2026</em>
+      <em>A.S.D. &middot; Expo 2026</em>
     </span>
   </a>
 
@@ -30,9 +30,9 @@
     <a href="#galleria">Foto</a>
     <a href="#sponsor">Sponsor</a>
     <a href="#contatti">Contatti</a>
+    <button class="btn btn-ghost btn-small" id="open-admin" type="button">Area Riservata</button>
   </nav>
-
-  <button class="btn btn-ghost btn-small" id="open-admin" type="button">Area Riservata</button></header>
+</header>
 
 <section class="hero">
   <div class="hero-art" aria-hidden="true">
@@ -41,10 +41,7 @@
   <div class="hero-inner">
     <p class="kicker">Associazione Sportiva Dilettantistica</p>
     <h1>Motori.<br>Stile.<br><span class="accent">Strada.</span></h1>
-    <p class="lead">
-      Il club di appassionati che porta l'elaborazione curata all'Expo 2026:
-      calendario eventi, galleria fotografica e spazi per gli sponsor.
-    </p>
+    <p class="lead">Il club di appassionati che porta l'elaborazione curata all'Expo 2026: calendario eventi, galleria fotografica e spazi per gli sponsor.</p>
     <div class="hero-actions">
       <a class="btn btn-primary" href="#eventi">Vedi il calendario</a>
       <a class="btn btn-ghost" href="#sponsor">Diventa sponsor</a>
@@ -130,19 +127,65 @@
       </aside>
     </div>
   </section>
-
 </main>
 
 <footer class="site-footer">
   <div>
-    <img src="assets/logo.svg" alt="" width="32" height="32">
-    <p><strong>A.S.D. Cric Tuning Team</strong><br><span id="footer-year"></span> · Expo 2026</p>
+    <img src="assets/logo.png" alt="" width="32" height="32">
+    <p><strong>A.S.D. Cric Tuning Team</strong><br><span id="footer-year"></span> &middot; Expo 2026</p>
   </div>
   <div class="footer-actions">
     <a class="btn btn-ghost btn-small" href="#top">Torna su</a>
   </div>
 </footer>
 
+<!-- Area Riservata -->
+<dialog class="admin" id="admin" aria-labelledby="admin-title">
+  <div class="admin-head">
+    <h2 id="admin-title">Area Riservata</h2>
+    <button class="icon-btn" id="close-admin" type="button" aria-label="Chiudi">&times;</button>
+  </div>
+
+  <div class="admin-login" id="admin-login">
+    <p class="admin-intro">Accesso per modificare calendario, foto e sponsor.</p>
+    <label class="sr-only" for="admin-pass">Password</label>
+    <input id="admin-pass" type="password" placeholder="Password" autocomplete="current-password">
+    <button class="btn btn-primary" id="do-login" type="button">Entra</button>
+    <p class="admin-error" id="admin-error" role="alert" hidden>Password non corretta.</p>
+  </div>
+
+  <div class="admin-panel" id="admin-panel" hidden>
+    <nav class="admin-tabs" aria-label="Cosa modificare">
+      <button class="tab is-active" data-tab="eventi" type="button">Eventi</button>
+      <button class="tab" data-tab="foto" type="button">Foto</button>
+      <button class="tab" data-tab="sponsor" type="button">Sponsor</button>
+      <button class="tab" data-tab="layout" type="button">Layout</button>
+    </nav>
+
+    <div class="admin-body">
+      <div class="tab-panel is-active" data-panel="eventi">
+        <div id="edit-events" class="admin-row"><p class="admin-help">Modifica eventi dal calendario.</p></div>
+        <button class="btn btn-ghost btn-small" data-add="eventi" type="button">+ Aggiungi evento</button>
+      </div>
+
+      <div class="tab-panel" data-panel="foto">
+        <div id="edit-photos" class="admin-row"><p class="admin-help">Incolla link diretto di una foto.</p></div>
+        <button class="btn btn-ghost btn-small" data-add="foto" type="button">+ Aggiungi foto</button>
+      </div>
+
+      <div class="tab-panel" data-panel="sponsor">
+        <div id="edit-sponsors" class="admin-row"><p class="admin-help">Aggiungi sponsor con nome e URL.</p></div>
+        <button class="btn btn-ghost btn-small" data-add="sponsor" type="button">+ Aggiungi sponsor</button>
+      </div>
+
+      <div class="tab-panel" data-panel="layout">
+        <div id="edit-layout" class="admin-row"><p class="admin-help">Aggiungi sezioni, testo, collegamenti al layout.</p></div>
+      </div>
+    </div>
+  </div>
+</dialog>
+
 <script src="app.js"></script>
+
 </body>
 </html>
