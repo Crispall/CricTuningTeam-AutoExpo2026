@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A.S.D. Cric Tuning Team — Expo 2026</title>
+<meta name="description" content="A.S.D. Cric Tuning Team: calendario eventi, foto, sponsor e contatti per l'Expo 2026.">
+<meta name="theme-color" content="#0b0c0e">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a class="skip" href="#contenuto">Salta al contenuto</a>
+
+<header class="site-header" id="top">
+  <a class="brand" href="#top" aria-label="A.S.D. Cric Tuning Team, torna all'inizio">
+    <img src="assets/logo.svg" alt="" width="40" height="40">
+    <span class="brand-text">
+      <strong>Cric Tuning Team</strong>
+      <em>A.S.D. &middot; Expo 2026</em>
+    </span>
+  </a>
+
+  <nav class="nav" aria-label="Sezioni">
+    <a href="#eventi">Eventi</a>
+    <a href="#galleria">Foto</a>
+    <a href="#sponsor">Sponsor</a>
+    <a href="#contatti">Contatti</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-art" aria-hidden="true">
+    <img src="assets/hero-car.svg" alt="">
+  </div>
+  <div class="hero-inner">
+    <p class="kicker">Associazione Sportiva Dilettantistica</p>
+    <h1>Motori.<br>Stile.<br><span class="accent">Strada.</span></h1>
+    <p class="lead">Il club di appassionati che porta l'elaborazione curata all'Expo 2026: calendario eventi, galleria fotografica e spazi per gli sponsor.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#eventi">Vedi il calendario</a>
+      <a class="btn btn-ghost" href="#sponsor">Diventa sponsor</a>
+    </div>
+    <p class="next-event" id="next-event" hidden></p>
+  </div>
+</section>
+
+<main id="contenuto">
+
+  <section class="section" id="eventi">
+    <div class="section-head">
+      <p class="eyebrow">01 &mdash; Calendario</p>
+      <h2>Prossimi eventi</h2>
+      <p class="section-sub">Tutte le tappe del club, dall'esposizione ai raduni.</p>
+    </div>
+    <div class="event-grid" id="eventi-list" aria-live="polite"></div>
+  </section>
+
+  <section class="section section-alt" id="galleria">
+    <div class="section-head">
+      <p class="eyebrow">02 &mdash; Galleria</p>
+      <h2>Foto dagli eventi</h2>
+      <p class="section-sub">Le immagini delle edizioni passate.</p>
+    </div>
+    <div class="gallery-grid" id="galleria-grid" aria-live="polite"></div>
+  </section>
+
+  <section class="section" id="sponsor">
+    <div class="section-head">
+      <p class="eyebrow">03 &mdash; Partner</p>
+      <h2>Gli sponsor del club</h2>
+      <p class="section-sub">Aziende che sostengono l'associazione durante l'Expo 2026.</p>
+    </div>
+    <div class="sponsor-grid" id="sponsor-grid" aria-live="polite"></div>
+    <div class="cta-band">
+      <div>
+        <h3>Vuoi comparire qui?</h3>
+        <p>Loghi su questa pagina, striscioni in esposizione e menzioni durante gli eventi.</p>
+      </div>
+      <a class="btn btn-primary" href="#contatti">Chiedi il pacchetto sponsor</a>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="contatti">
+    <div class="section-head">
+      <p class="eyebrow">04 &mdash; Contatti</p>
+      <h2>Scrivici</h2>
+      <p class="section-sub">Per iscrizioni, esposizioni, sponsor o semplicemente per conoscerci.</p>
+    </div>
+
+    <div class="contact-wrap">
+      <form class="contact-form" id="contact-form">
+        <div class="field">
+          <label for="cf-nome">Nome</label>
+          <input id="cf-nome" name="nome" type="text" required autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="cf-email">Email</label>
+          <input id="cf-email" name="email" type="email" required autocomplete="email">
+        </div>
+        <div class="field">
+          <label for="cf-motivo">Motivo</label>
+          <select id="cf-motivo" name="motivo">
+            <option>Informazioni generali</option>
+            <option>Iscrizione al club</option>
+            <option>Esposizione auto</option>
+            <option>Sponsorizzazione</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="cf-messaggio">Messaggio</label>
+          <textarea id="cf-messaggio" name="messaggio" rows="5" required></textarea>
+        </div>
+        <button class="btn btn-primary" type="submit">Prepara l'email</button>
+        <p class="form-note">Si apre il tuo programma di posta con il messaggio gi&agrave; scritto: nessun dato passa da altri server.</p>
+      </form>
+
+      <aside class="contact-card">
+        <h3>Dove trovarci</h3>
+        <dl id="contact-info"></dl>
+        <p class="contact-hint">Rispondiamo di solito entro due giorni.</p>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div>
+    <img src="assets/logo.svg" alt="" width="32" height="32">
+    <p><strong>A.S.D. Cric Tuning Team</strong><br><span id="footer-year"></span> &middot; Expo 2026</p>
+  </div>
+  <div class="footer-actions">
+    <a class="btn btn-ghost btn-small" href="#top">Torna su</a>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
