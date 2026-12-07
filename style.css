@@ -1,262 +1,225 @@
-:root{
---bg:#0b0c0e;--surface:#16191d;--line:#262b32;--text:#ececea;--muted:#8d949c;--accent:#ff7a2f;--radius:14px;--max:1080px;
---display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
---body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
-}
-
-/* --- Car Theme Animations --- */
-
-/* Wheel rotation animation */
-@keyframes rotate-wheel {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
-}
-
-/* Exhaust smoke fade animation */
-@keyframes exhaust-fade {
-    0% { opacity: 1; transform: translateY(0) scale(1); }
-    100% { opacity: 0.3; transform: translateY(-20px) scale(0.8); }
-}
-
-/* Nitro boost glow pulse */
-@keyframes nitro-pulse {
-    0%, 100% { opacity: 0.5; box-shadow: 0 0 10px rgba(255, 122, 47, 0.3); }
-    50% { opacity: 1; box-shadow: 0 0 30px rgba(255, 122, 47, 0.6); }
-}
-
-/* Tire smoke drift animation */
-@keyframes tire-smoke {
-    0% { left: -100%; opacity: 0; }
-    50% { left: 100%; opacity: 0.8; }
-    100% { left: 200%; opacity: 0; }
-}
-
-/* Engine rev shake */
-@keyframes engine-rev {
-    0%, 100% { transform: rotate(-2deg); }
-    50% { transform: rotate(2deg); }
-}
-
-/* Background gradient shift (subtle) */
-@keyframes gradient-shift {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
-}
-
-/* Button hover ripple */
-@keyframes button-ripple {
-    0% { transform: scale(1); }
-    50% { transform: scale(1.05); }
-    100% { transform: scale(1); }
-}
-
-/* Section reveal animation */
-@keyframes section-fade-up {
-    from { opacity: 0; transform: translateY(30px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-/* Counter animation for events */
-@keyframes counter-up {
-    from { opacity: 0; transform: scale(0.5); }
-    to { opacity: 1; transform: scale(1); }
-}
-
-/* Lightbox image fade */
-@keyframes lightbox-in {
-    from { opacity: 0; transform: scale(0.8); }
-    to { opacity: 1; transform: scale(1); }
-}
-
-/* Animations applied */
-
-/* Hero section subtitle fade-in */
-.hero-inner h1,
-.hero-inner .kicker,
-.hero-inner .lead {
-    animation: section-fade-up 0.8s ease-out forwards;
-}
-
-/* Staggered animation */
-.hero-inner h1 { animation-delay: 0.1s; }
-.hero-inner .kicker { animation-delay: 0.2s; }
-.hero-inner .lead { animation-delay: 0.3s; }
-.hero-actions .btn { animation-delay: 0.4s; }
-
-/* Feature cards / event cards hover effect */
-.event {
-    animation: section-fade-up 0.6s ease-out forwards;
-    animation-fill-mode: both;
-}
-.event-grid .event:nth-child(1) { animation-delay: 0.1s; }
-.event-grid .event:nth-child(2) { animation-delay: 0.2s; }
-.event-grid .event:nth-child(3) { animation-delay: 0.3s; }
-.event-grid .event:nth-child(4) { animation-delay: 0.4s; }
-.event-grid .event:nth-child(5) { animation-delay: 0.5s; }
-
-/* Sponsor card hover */
-.sponsor {
-    animation: section-fade-up 0.6s ease-out forwards;
-    animation-fill-mode: both;
-}
-.sponsor-grid .sponsor:nth-child(1) { animation-delay: 0.1s; }
-.sponsor-grid .sponsor:nth-child(2) { animation-delay: 0.2s; }
-.sponsor-grid .sponsor:nth-child(3) { animation-delay: 0.3s; }
-.sponsor-grid .sponsor:nth-child(4) { animation-delay: 0.4s; }
-.sponsor-grid .sponsor:nth-child(5) { animation-delay: 0.5s; }
-
-/* CTA band animation */
-.cta-band {
-    animation: section-fade-up 0.7s ease-out forwards;
-    animation-fill-mode: both;
-}
-
-/* Button hover effects - nitro pulse */
-.btn-primary:hover {
-    animation: nitro-pulse 0.4s ease;
-}
-
-/* Wheel spin on active state (for illustrative elements) */
-.btn-primary:active {
-    animation: engine-rev 0.2s ease;
-}
-
-/* Smooth transitions for all interactive elements */
-* {
-    transition: background-color 0.2s ease, 
-                color 0.2s ease, 
-                border-color 0.2s ease,
-                transform 0.2s ease;
-}
-
-/* Reduced motion respect */
-@media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-        animation-duration: 0s !important;
-        transition-duration: 0s !important;
-    }
-    .hero-actions .btn:hover {
-        transform: none;
-    }
-    .event:hover {
-        transform: none;
-    }
-}
-
-/* Background subtle gradient shift for hero */
-.hero {
-    background: var(--bg);
-    background-size: 400% 400%;
-    animation: gradient-shift 15s ease infinite;
-}
-
-/* Rotating accent element (optional visual) */
-.accent {
-    display: inline-block;
-    animation: nitro-pulse 2s ease infinite;
-}
-
-/* Exhaust effect on hero car (CSS only visual) */
-.hero-art::after {
-    content: '';
-    position: absolute;
-    width: 40px;
-    height: 20px;
-    background: linear-gradient(rgba(255, 122, 47, 0.4), transparent);
-    border-radius: 50% 50% 0 0;
-    bottom: -8px;
-    left: 50%;
-    transform: translateX(-50%);
-    animation: exhaust-fade 1.5s ease-in-out infinite;
-    pointer-events: none;
-}
-
-/* Tire smoke effect on active images */
-.gallery-grid img {
-    transition: transform 0.3s ease;
-}
-.gallery-grid img:hover {
-    transform: scale(1.05);
-}
-
-/* Counter number animation (if used) */
-.event-day {
-    animation: counter-up 0.5s ease-out;
-}
-
-/* Active tab indicator animation */
-.admin-tabs .tab.is-active {
-    position: relative;
-}
-.admin-tabs .tab.is-active::after {
-    content: '';
-    position: absolute;
-    bottom: -4px;
-    left: 50%;
-    width: 20px;
-    height: 4px;
-    background: var(--accent);
-    border-radius: 2px;
-    transform: translateX(-50%);
-}
-
-/* Focus ring for accessibility */
-.btn:focus-visible,
-input:focus-visible,
-select:focus-visible,
-textarea:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-}
-
-/* Hero action buttons nitro on hover */
-.hero-actions .btn-primary {
-    transition: all 0.3s ease;
-}
-.hero-actions .btn-primary:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(255, 122, 47, 0.4);
-}
-
-/* Section head titles */
-.section h2 {
-    display: inline-block;
-    position: relative;
-}
-.section h2::after {
-    content: '';
-    position: absolute;
-    bottom: -8px;
-    left: 0;
-    width: 100%;
-    height: 3px;
-    background: var(--accent);
-    border-radius: 2px;
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.3s ease;
-}
-.section h2:hover::after {
-    transform: scaleX(1);
-}
-
-/* Reduced motion already handled above */
-
-/* Make sure animations don't break the clean design */
-@media (max-width: 860px) {
-    .hero-art::after {
-        display: none;
-    }
-    .hero {
-        animation: none;
-    }
-}
-
 /* ============================================
-   END CAR THEME ANIMATIONS
+   PORSCHE CLUB STYLE - A.S.D. Cric Tuning Team Expo 2026
+   Dark professional aesthetic inspired by Federazione Italiana Porsche Club
    ============================================ */
 
-/* Existing CSS resets and base styles remain below */
+/* --- Color Palette (Porsche-inspired) --- */
+:root{
+--porsche-bg:#0a0a0f;       /* Very dark background */
+--porsche-surface:#1a1a24;  /* Card/surface color */
+--porsche-line:#2a2a3a;     /* Borders */
+--porsche-text:#f5f5f2;     /* Main text */
+--porsche-muted:#a0a0a0;    /* Muted text */
+--porsche-accent:#b22222;   /* Porsche red */
+--porsche-accent-light:#d94a40;
+--porsche-radius:8px;
+--porsche-max:1100px;
+--porsche-display:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;
+--porsche-body:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;
+}
+
+/* --- Base Reset --- */
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--porsche-bg);
+  color:var(--porsche-text);
+  font-family:var(--porsche-body);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+
+/* --- Wrapper --- */
+.wrap{max-width:var(--porsche-max);margin:0 auto;padding:0 clamp(20px,3vw,40px)}
+
+/* --- Header --- */
+header.top{
+  position:sticky;
+  top:0;
+  z-index:100;
+  display:flex;
+  align-items:center;
+  gap:24px;
+  padding:20px clamp(20px,3vw,40px);
+  background:var(--porsche-bg);
+  border-bottom:1px solid var(--porsche-line)}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px}
+.brand img{
+  width:32px;
+  height:32px;}
+.brand-text{
+  display:flex;
+  flex-direction:column;
+  line-height:1.2}
+.brand-text strong{
+  font-family:var(--porsche-display);
+  font-size:18px;
+  letter-spacing:.02em;
+  text-transform:uppercase;
+  color:var(--porsche-text)}
+.brand-text em{
+  font-style:normal;
+  font-size:10px;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+  color:var(--porsche-muted)}
+.nav{
+  display:flex;
+  gap:32px;margin-left:auto}
+.nav a{
+  font-size:13px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--porsche-muted);
+  padding-bottom:2px;
+  border-bottom:1px solid transparent;
+  transition:color .18s,border-color .18s}
+.nav a:hover,.nav a:focus-visible{
+  color:var(--porsche-text);
+  border-bottom-color:var(--porsche-accent)}
+
+/* --- Hero --- */
+.hero{
+  padding:120px 0;
+  background:linear-gradient(135deg,var(--porsche-bg) 0%,var(--porsche-surface) 100%);
+  border-bottom:1px solid var(--porsche-line)}
+.hero-art{
+  text-align:center;
+  margin-bottom:32px}
+.hero-art img{
+  max-width:280px;
+  margin:0 auto}
+.hero h1{
+  font-family:var(--porsche-display);
+  font-size:clamp(36px,6vw,48px);
+  font-weight:700;
+  line-height:1.1;
+  letter-spacing:-.02em;
+  text-transform:uppercase;
+  color:var(--porsche-text);
+  margin-bottom:16px}
+.hero h1 .accent{
+  color:var(--porsche-accent)}
+.hero .p{
+  font-size:clamp(14px,2vw,16px);
+  color:var(--porsche-muted);
+  max-width:48ch}
+.hero-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:16px;
+  margin-top:32px}
+.btn{
+  display:inline-block;
+  padding:12px 24px;
+  font-size:14px;
+  font-family:var(--porsche-body);
+  font-weight:500;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  border-radius:var(--porsche-radius);
+  transition:all .15s ease}
+.btn-primary{
+  background:var(--porsche-accent);
+  color:#fff}
+.btn-primary:hover{
+  background:var(--porsche-accent-light)}
+.btn-ghost{
+  background:transparent;
+  color:var(--porsche-text);
+  border:1px solid var(--porsche-line)}
+.btn-ghost:hover{
+  border-color:var(--porsche-accent);
+  color:var(--porsche-accent)}
+.btn-small{
+  padding:8px 16px;
+  font-size:12px}
+
+/* --- Sections --- */
+.section{
+  padding:80px 0}
+.section h2{
+  font-family:var(--porsche-display);
+  font-size:clamp(28px,4vw,32px);
+  font-weight:700;
+  text-transform:uppercase;
+  color:var(--porsche-text);
+  margin-bottom:24px}
+.section p{
+  color:var(--porsche-muted);
+  margin-bottom:24px}
+.section-alt{
+  background:var(--porsche-surface)}
+.section-sub{
+  font-size:13px;
+  color:var(--porsche-muted);
+  text-transform:uppercase;
+  letter-spacing:.15em;
+  margin-bottom:32px}
+
+/* --- Event Grid --- */
+.event-grid{
+  display:grid;
+  gap:24px}
+@media(min-width:640px){.event-grid{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}}
+.event{
+  background:var(--porsche-surface);
+  border:1px solid var(--porsche-line);
+  border-radius:var(--porsche-radius);
+  padding:24px;
+  transition:box-shadow .15s ease}
+.event:hover{
+  box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.event h3{
+  font-family:var(--porsche-display);
+  font-size:15px;
+  font-weight:600;
+  text-transform:uppercase;
+  margin-bottom:8px}
+.event .meta{
+  font-size:12px;
+  color:var(--porsche-muted)}
+.event .desc{
+  font-size:14px;
+  color:var(--porsche-text-more)}
+@media(max-width:480px){.event .grid2{grid-template-columns:1fr}}
+.grid2{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px}
+
+/* --- Gallery --- */
+.gallery-grid{
+  display:grid;
+  gap:16px}
+@media(min-width:640px){.gallery-grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}}
+.gallery-card{
+  background:var(--porsche-surface);
+  border:1px solid var(--porsche-line);
+  border-radius:var(--porsche-radius);
+  overflow:hidden}
+.gallery-card img{
+  width:100%;
+  height:180px;
+  object-fit:cover}
+.gallery-card .info{
+  padding:12px;
+  color:var(--porsche-text)}
+.gallery-card .info h3{
+  font-size:13px;
+  text-transform:uppercase}
+.gallery-card .info p{
+  font-size:11px;
+  color:var(--porsche-muted)}
+@media(max-width:480px){.gallery-card img{height:140px}}
+
+* {scrollbar-width:thin; scrollbar-color:var(--porsche-accent) transparent}
+
+/* Reduced motion */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  *,*::before,*::after{transition-duration:0s!important;animation-duration:0s!important}}
